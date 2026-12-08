@@ -11,6 +11,13 @@ runs:
     - run: uv sync --locked
       shell: bash
 
+    - run: |
+        if [[ "$RUNNER_OS" == "Windows" ]]; then
+          echo "conan_home=D:\.conan2" > .conanrc
+          Add-MpPreference -ExclusionPath "D:\.conan2"
+        fi
+      shell: bash
+
     - run: conan profile detect --name autodetected --force
       shell: bash
     
