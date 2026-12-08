@@ -14,7 +14,7 @@ runs:
     - run: |
         if [[ "$RUNNER_OS" == "Windows" ]]; then
           echo "conan_home=D:\.conan2" > .conanrc
-          Add-MpPreference -ExclusionPath "D:\.conan2"
+          pwsh -NoProfile -Command 'Add-MpPreference -ExclusionPath "D:\.conan2"' -ErrorAction SilentlyContinue
         fi
       shell: bash
 
