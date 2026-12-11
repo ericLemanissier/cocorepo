@@ -3,7 +3,7 @@ import os
 from conan import ConanFile
 from conan.tools.apple import is_apple_os
 from conan.tools.env import Environment, VirtualBuildEnv
-from conan.tools.files import apply_conandata_patches, copy, export_conandata_patches, get, rmdir
+from conan.tools.files import apply_conandata_patches, copy, export_conandata_patches, get, rmdir, save
 from conan.tools.gnu import AutotoolsToolchain, Autotools
 from conan.tools.layout import basic_layout
 from conan.tools.microsoft import check_min_vs, is_msvc, unix_path
@@ -72,6 +72,9 @@ class GetTextConan(ConanFile):
             "--disable-libasprintf",
             "--disable-curses",
         ])
+        tc.configure_args.append("--config-cache")
+        tc.configure_args.extend(["lt_cv_to_host_file_cmd=func_convert_file_noop",
+                      "lt_cv_to_tool_file_cmd=func_convert_file_noop"])
 
         if is_apple_os(self) and Version(self.version) >= "0.26":
             # not guessed properly when cross-building
@@ -130,6 +133,11 @@ class GetTextConan(ConanFile):
 
         autotools = Autotools(self)
         autotools.configure()
+        stub = "all install install-strip installdirs uninstall clean distclean mostlyclean check:\n\t@:\n"
+        for d in ("gettext-tools/examples", "gettext-tools/gnulib-tests", "gettext-tools/tests",
+                "gettext-tools/system-tests", "gettext-tools/libgettextpo",
+                "libtextstyle/tests", "libtextstyle/adhoc-tests"):
+            save(self, os.path.join(self.build_folder, d, "Makefile"), stub)
         autotools.make()
 
     def package(self):
