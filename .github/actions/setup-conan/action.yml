@@ -30,6 +30,7 @@ runs:
         echo "zulu-openjdk/21.0.1: zulu-openjdk/21.0.9" >> "$DEFAULT_PROFILE"
         echo "autoconf/2.71: autoconf/2.72" >> "$DEFAULT_PROFILE"
         echo "automake/1.16.5: automake/1.19" >> "$DEFAULT_PROFILE"
+        echo "proj/9.3.1: proj/[>=9.5.0 <10.0.0]" >> "$DEFAULT_PROFILE"
         echo "[replace_tool_requires]" >> "$DEFAULT_PROFILE"
         echo "zulu-openjdk/21.0.1: zulu-openjdk/21.0.9" >> "$DEFAULT_PROFILE"
         if [[ "$RUNNER_OS" == "Linux" ]]; then
