@@ -1,4 +1,14 @@
 sources:
+  "1.93.0":
+    url:
+      - "https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.bz2"
+      - "https://sourceforge.net/projects/boost/files/boost/1.93.0/boost_1_93_0.tar.bz2"
+    sha256: "f398a9271c363c7a6bb51f57734db9226dd8a89be2bad6792ba906c9e5b0febb"
+  "1.92.0":
+    url:
+      - "https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.bz2"
+      - "https://sourceforge.net/projects/boost/files/boost/1.92.0/boost_1_92_0.tar.bz2"
+    sha256: "5c1d40cb8e19adbf740a4ec2da35b3e58f3f5804b1dce44deb53df72193cbc6c"
   "1.91.0":
     url:
       - "https://archives.boost.io/release/1.91.0/source/boost_1_91_0.tar.bz2"
@@ -24,6 +34,14 @@ sources:
       - "https://sourceforge.net/projects/boost/files/boost/1.87.0/boost_1_87_0.tar.bz2"
     sha256: "af57be25cb4c4f4b413ed692fe378affb4352ea50fbe294a11ef548f4d527d89"
 patches:
+  "1.93.0":
+    - patch_file: "patches/1.88.0-locale-iconv-library-option.patch"
+      patch_description: "Optional flag to specify iconv from either libc of libiconv"
+      patch_type: "conan"
+  "1.92.0":
+    - patch_file: "patches/1.88.0-locale-iconv-library-option.patch"
+      patch_description: "Optional flag to specify iconv from either libc of libiconv"
+      patch_type: "conan"
   "1.91.0":
     - patch_file: "patches/1.88.0-locale-iconv-library-option.patch"
       patch_description: "Optional flag to specify iconv from either libc of libiconv"
