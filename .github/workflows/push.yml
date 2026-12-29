@@ -11,12 +11,12 @@ jobs:
     outputs:
       references: ${{ steps.find_modified_refs.outputs.result }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
           cache: 'npm'
       - run: npm ci
-      - uses: actions/github-script@v9
+      - uses: actions/github-script@v9.0.0
         id: find_modified_refs
         with:
           script: |
@@ -114,7 +114,7 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJson(needs.find_modified_refs.outputs.references) }}
-    uses: ./.github/workflows/build_single_ref.yml
+    uses: $/.github/workflows/build_single_ref.yml
     with:
       package: ${{ matrix.package }}
       version: ${{ matrix.version }}

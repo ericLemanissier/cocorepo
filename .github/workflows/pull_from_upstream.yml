@@ -9,7 +9,7 @@ jobs:
   merge:
     runs-on: ubuntu-slim
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
             fetch-depth: 300
             token: ${{ secrets.PUSH_PAT }}

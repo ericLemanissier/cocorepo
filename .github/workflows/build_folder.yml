@@ -52,7 +52,7 @@ jobs:
     outputs:
       references: ${{ steps.find_versions.outputs.result }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - id: find_versions
         env:
           INPUT_FOLDER: "${{ inputs.folder }}"
@@ -76,7 +76,7 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJson(needs.find_versions.outputs.references) }}
-    uses: ./.github/workflows/build_single_ref.yml
+    uses: $/.github/workflows/build_single_ref.yml
     with:
       package: ${{ matrix.package }}
       version: ${{ matrix.version }}

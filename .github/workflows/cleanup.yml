@@ -15,16 +15,16 @@ jobs:
   clean-binaries:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           sparse-checkout: |
             .github
             pyproject.toml
             uv.lock
 
-      - uses: ./.github/actions/setup-conan
+      - uses: $/.github/actions/setup-conan
 
-      - uses: ./.github/actions/setup-remote
+      - uses: $/.github/actions/setup-remote
         with:
           artifactory-user: ${{ secrets.ARTIFACTORY_USER }}
           artifactory-token: ${{ secrets.ARTIFACTORY_TOKEN }}
